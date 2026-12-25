@@ -1,34 +1,39 @@
-#confirms your acc imge analysis functions 
+# confirms your acc imge analysis functions
 from pathlib import Path
-import cv2 
-import numpy as np 
 
-#THRESHOLDS 
+import cv2
+import numpy as np
+
+# THRESHOLDS
 BLUR_THRESHOLD = 100.0
 MIN_BRIGHTNESS = 60.0
 MAX_BRIGHTNESS = 220.0
 MAX_GLARE_PERCENTAGE = 5.0
 
-#Creating a Blur function 
-def check_blur(gray: np.ndarray)-> float:
+
+# Creating a Blur function
+def check_blur(gray: np.ndarray) -> float:
     laplacian = cv2.Laplacian(gray, cv2.CV_64F)
-    score = laplacian.var()#laplacian is a filter 
+    score = laplacian.var()  # laplacian is a filter
     return float(score)
 
-#Implement brightness detection 
-def check_brightness(gray: np.ndarray)-> float:
+
+# Implement brightness detection
+def check_brightness(gray: np.ndarray) -> float:
     brightness = np.mean(gray)
     return float(brightness)
 
-#implement glare detection 
-def detect_glare(gray: np.ndarray)-> float:
-    bright_pixcels = np.count_nonzero(gray>=250)
+
+# implement glare detection
+def detect_glare(gray: np.ndarray) -> float:
+    bright_pixcels = np.count_nonzero(gray >= 250)
     total_pixels = gray.size
-    glare_percentage =(bright_pixcels/total_pixels)*100 
+    glare_percentage = (bright_pixcels / total_pixels) * 100
 
     return float(glare_percentage)
 
-#implement resolution check 
+
+# implement resolution check
 def check_resolution(image: np.ndarray) -> dict:
 
     height, width = image.shape[:2]
@@ -36,20 +41,21 @@ def check_resolution(image: np.ndarray) -> dict:
     return {
         "width": width,
         "height": height,
-        "valid": max(width, height) >= 800
-        and min(width, height) >= 500,
+        "valid": max(width, height) >= 800 and min(width, height) >= 500,
     }
-#creating analyse_image()
-def analyse_image(image_path:str)-> dict:
-    #load image 
+
+
+# creating analyse_image()
+def analyse_image(image_path: str) -> dict:
+    # load image
     image = cv2.imread(str(image_path))
-    #handle invalid output
+    # handle invalid output
     if image is None:
-        raise ValueError(f"Unable to read image{image_path}") 
-    #convert to greyscale once
+        raise ValueError(f"Unable to read image{image_path}")
+    # convert to greyscale once
     gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
 
-    #run all quality checks 
+    # run all quality checks
     blurscore = check_blur(gray)
     brightness = check_brightness(gray)
     glare = detect_glare(gray)
@@ -85,15 +91,13 @@ def analyse_image(image_path:str)-> dict:
         "passed": len(issues) == 0,
     }
 
-if __name__ == "__main__":
 
+if __name__ == "__main__":
     import json
 
     folder = Path("data/synthetic")
 
     for image_path in sorted(folder.glob("*.png")):
-
         result = analyse_image(str(image_path))
 
         print(json.dumps(result, indent=4))
-

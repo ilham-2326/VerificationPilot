@@ -1,9 +1,8 @@
-#Creates Fake document images for test 
+# Creates Fake document images for test
 from pathlib import Path
 
 import cv2
 import numpy as np
-
 
 OUTPUT_DIR = Path("data/synthetic")
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -15,9 +14,7 @@ def generate_samples():
     image = np.full((650, 1000, 3), 200, dtype=np.uint8)
 
     # Draw a document border
-    cv2.rectangle(
-        image, (20, 20), (980, 630), (30, 30, 30), 3
-    )
+    cv2.rectangle(image, (20, 20), (980, 630), (30, 30, 30), 3)
 
     # Add synthetic document information
     fields = [
@@ -57,18 +54,14 @@ def generate_samples():
     # 5. Simulated glare
     glare = image.copy()
 
-    cv2.circle(
-        glare, (500, 300), 140, (255, 255, 255), -1
-    )
+    cv2.circle(glare, (500, 300), 140, (255, 255, 255), -1)
 
     cv2.imwrite(str(OUTPUT_DIR / "glare.png"), glare)
 
     # 6. Low-resolution image
     small = cv2.resize(image, (300, 195))
 
-    cv2.imwrite(
-        str(OUTPUT_DIR / "low_resolution.png"), small
-    )
+    cv2.imwrite(str(OUTPUT_DIR / "low_resolution.png"), small)
 
     print("Synthetic images generated successfully.")
 
