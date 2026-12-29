@@ -3,3 +3,6 @@ opencv-python-headless==5.1.0.95
 pillow==13.0.0
 pytesseract==0.3.13
 pytest==9.2.0
+chromadb==1.5.9
+bcrypt==4.3.0
+tokenizers==0.21.4
