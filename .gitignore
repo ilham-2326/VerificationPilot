@@ -23,3 +23,8 @@ logs/
 
 # Jupyter
 .ipynb_checkpoints/
+# ChromaDB local vector database
+data/chroma_db/
+
+# Local model cache
+.cache/

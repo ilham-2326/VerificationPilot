@@ -1,0 +1,86 @@
+[
+  {
+    "id": "Q-01",
+    "category": "image_quality",
+    "issue": "blurry",
+    "text": "The identity document must be sharp and in focus. A blurry photograph may prevent reliable text extraction.",
+    "recommendation": "Place the document on a flat surface and retake the photograph with the camera focused on the text."
+  },
+  {
+    "id": "Q-02",
+    "category": "image_quality",
+    "issue": "missing_expiry_date",
+    "text": "The expiry date must be clearly readable. A missing or unreadable expiry date cannot establish that a document has expired.",
+    "recommendation": "Retake the photograph with the expiry date clearly visible and in focus."
+  },
+  {
+    "id": "Q-03",
+    "category": "image_quality",
+    "issue": "too_dark",
+    "text": "The document must have sufficient lighting to make all printed information visible. Dark images may prevent accurate OCR extraction.",
+    "recommendation": "Move to a well-lit area and retake the photograph."
+  },
+  {
+    "id": "Q-04",
+    "category": "image_quality",
+    "issue": "too_bright",
+    "text": "The document must not be overexposed. Excessive brightness can hide printed characters and document details.",
+    "recommendation": "Reduce direct lighting and retake the photograph."
+  },
+  {
+    "id": "Q-05",
+    "category": "image_quality",
+    "issue": "possible_glare",
+    "text": "Reflections and glare must not obscure important document information.",
+    "recommendation": "Turn off the camera flash and adjust the lighting to remove reflections."
+  },
+  {
+    "id": "Q-06",
+    "category": "image_quality",
+    "issue": "low_resolution",
+    "text": "The document image must have sufficient resolution for reliable reading and text extraction.",
+    "recommendation": "Upload a higher resolution photograph of the original document."
+  },
+  {
+    "id": "V-01",
+    "category": "validation",
+    "issue": "expired",
+    "text": "A readable and valid expiry date earlier than the review date indicates an expired document.",
+    "recommendation": "Provide a current document with a valid expiry date."
+  },
+  {
+    "id": "V-02",
+    "category": "validation",
+    "issue": "missing_fields",
+    "text": "Required fields including name, identification number, date of birth and expiry date must be available for preliminary validation.",
+    "recommendation": "Submit a clear photograph showing all required fields."
+  },
+  {
+    "id": "V-03",
+    "category": "validation",
+    "issue": "invalid_dob",
+    "text": "The date of birth must be a valid calendar date and cannot occur in the future.",
+    "recommendation": "Refer the extracted date of birth for manual review."
+  },
+  {
+    "id": "V-04",
+    "category": "validation",
+    "issue": "date_conflict",
+    "text": "The document expiry date cannot occur before the holder's date of birth. Conflicting dates require further investigation.",
+    "recommendation": "Refer the document to a human reviewer."
+  },
+  {
+    "id": "V-05",
+    "category": "validation",
+    "issue": "invalid_expiry",
+    "text": "An extracted expiry date that is not a valid calendar date must not be treated as evidence of expiration.",
+    "recommendation": "Refer the extracted expiry date for manual review."
+  },
+  {
+    "id": "V-06",
+    "category": "validation",
+    "issue": "continue_checks",
+    "text": "When preliminary image quality and required field checks pass, the document may proceed to additional verification checks.",
+    "recommendation": "Continue with the remaining verification checks. Identity has not yet been established."
+  }
+]
