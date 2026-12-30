@@ -1,6 +1,6 @@
 # VerificationPilot 🪪🤖
 #STREAMLIT 
-http://localhost:8501
+https://b5gzfvsx-8501.inc1.devtunnels.ms
 
 ### From document image checks to clear, explainable verification feedback.
 
